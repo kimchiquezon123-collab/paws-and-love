@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Paws & Love - Animal Adoption</title>
+  <style>
+
+    /* ============================================
+       BASE / GLOBAL
+    ============================================ */
+
+    body {
+      background-color: black;
+      color: pink;
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    h1 {
+      font-size: 40px;
+      color: pink;
+      text-align: center;
+    }
+
+    h2 {
+      font-size: 28px;
+      color: pink;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+      color: pink;
+    }
+
+    .section-divider {
+      border: none;
+      border-top: 2px solid pink;
+      margin: 0;
+    }
+
+    .page {
+      padding: 40px;
+    }
+
+
+    /* ============================================
+       NAVIGATION BAR
+    ============================================ */
+
+    .navbar {
+      background-color: black;
+      border-bottom: 2px solid pink;
+      padding: 15px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar a {
+      color: pink;
+      text-decoration: none;
+      font-size: 18px;
+      font-weight: bold;
+      margin: 0 15px;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* ============================================
+       BANNER & HERO BUTTON
+    ============================================ */
+
+    .banner {
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      padding: 30px;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .banner p {
+      font-size: 18px;
+    }
+
+    .adopt-btn {
+      background-color: pink;
+      color: black;
+      border: none;
+      padding: 12px 30px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .adopt-btn:hover {
+      background-color: white;
+    }
+
+
+    /* ============================================
+       IMAGES — HERO / BANNER
+    ============================================ */
+
+    .page-image-wrapper {
+      width: 100%;
+      aspect-ratio: 16 / 5;
+      overflow: hidden;
+      border: 2px solid pink;
+      margin-bottom: 8px;
+    }
+
+    .page-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .page-image-caption {
+      text-align: center;
+      font-size: 13px;
+      color: #ffb6c1;
+      font-style: italic;
+      margin-bottom: 30px;
+    }
+
+
+    /* ============================================
+       IMAGES — ANIMAL CARD PHOTOS (made smaller)
+    ============================================ */
+
+    .animal-photo-wrapper {
+      width: 180px;
+      height: 135px;
+      overflow: hidden;
+      border: 2px solid pink;
+      margin-bottom: 10px;
+    }
+
+    .animal-photo-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+
+    /* ============================================
+       IMAGES — ABOUT PAGE 3-COLUMN ROW
+    ============================================ */
+
+    .image-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .image-row .img-cell {
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      border: 2px solid pink;
+    }
+
+    .image-row .img-cell img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+
+    /* ============================================
+       WHY ADOPT GRID
+    ============================================ */
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      margin-bottom: 30px;
+    }
+
+    .why-card {
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      padding: 16px 20px;
+      font-size: 16px;
+      color: pink;
+      line-height: 1.6;
+    }
+
+    .why-card span {
+      font-size: 22px;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+
+    /* ============================================
+       SHORTCUTS / QUICK LINKS
+    ============================================ */
+
+    .shortcuts {
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      padding: 15px 20px;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .shortcuts p {
+      margin: 0 0 10px 0;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .shortcuts a {
+      color: black;
+      background-color: pink;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      padding: 6px 14px;
+      margin: 4px;
+      display: inline-block;
+    }
+
+    .shortcuts a:hover {
+      background-color: white;
+    }
+
+
+    /* ============================================
+       ANIMAL / SHELTER / VET PLACE CARDS
+    ============================================ */
+
+    .place-card {
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .place-card h3 {
+      color: pink;
+      font-size: 18px;
+      margin: 0 0 6px 0;
+    }
+
+    .place-card .rating {
+      font-size: 14px;
+      color: #ffb6c1;
+      margin-bottom: 4px;
+    }
+
+    .place-card .details {
+      font-size: 14px;
+      color: pink;
+      margin: 3px 0;
+    }
+
+    .place-card .review {
+      font-style: italic;
+      font-size: 14px;
+      color: #ffb6c1;
+      margin: 6px 0;
+    }
+
+    .place-card .links {
+      margin-top: 10px;
+    }
+
+    .place-card .links a {
+      color: black;
+      background-color: pink;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 5px 12px;
+      margin-right: 8px;
+      display: inline-block;
+    }
+
+    .place-card .links a:hover {
+      background-color: white;
+    }
+
+
+    /* ============================================
+       AVAILABILITY BADGES
+    ============================================ */
+
+    .availability-badge {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 4px 12px;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    .badge-available {
+      background-color: #1a4a1a;
+      color: #66ff66;
+      border: 1px solid #66ff66;
+    }
+
+    .badge-pending {
+      background-color: #4a3a00;
+      color: #ffcc00;
+      border: 1px solid #ffcc00;
+    }
+
+    .badge-adopted {
+      background-color: #3a0000;
+      color: #ff6666;
+      border: 1px solid #ff6666;
+    }
+
+
+    /* ============================================
+       INFO CARDS (HOW TO ADOPT, TIPS, ETC.)
+    ============================================ */
+
+    .card {
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      margin-top: 0;
+    }
+
+    .animal-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .animal-list li {
+      background-color: #1a1a1a;
+      border-left: 4px solid pink;
+      padding: 12px 16px;
+      margin-bottom: 10px;
+      font-size: 16px;
+      color: pink;
+    }
+
+
+    /* ============================================
+       CONTACT FORM
+    ============================================ */
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      background-color: #1a1a1a;
+      border: 2px solid pink;
+      color: pink;
+      font-size: 15px;
+      box-sizing: border-box;
+    }
+
+    .contact-form input::placeholder,
+    .contact-form textarea::placeholder {
+      color: #ffb6c1;
+    }
+
+    .contact-form textarea {
+      height: 120px;
+    }
+
+    .submit-btn {
+      background-color: pink;
+      color: black;
+      border: none;
+      padding: 12px 25px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: white;
+    }
+
+
+    /* ============================================
+       BACK TO TOP BUTTON
+    ============================================ */
+
+    .back-to-top {
+      display: inline-block;
+      background-color: pink;
+      color: black;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: bold;
+      padding: 10px 20px;
+      margin-top: 20px;
+    }
+
+    .back-to-top:hover {
+      background-color: white;
+    }
+
+
+    /* ============================================
+       FOOTER
+    ============================================ */
+
+    .footer {
+      text-align: center;
+      padding: 20px;
+      border-top: 2px solid pink;
+      font-size: 14px;
+      color: pink;
+      margin-top: 60px;
+    }
+
+    .footer-links {
+      margin-bottom: 10px;
+    }
+
+    .footer-links a {
+      color: pink;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      margin: 0 10px;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+
+    /* ============================================
+       RESPONSIVE — MOBILE (max 600px)
+    ============================================ */
+
+    @media (max-width: 600px) {
+      .navbar a {
+        font-size: 14px;
+        margin: 0 8px;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .image-row {
+        grid-template-columns: 1fr;
+      }
+
+      .animal-photo-wrapper {
+        width: 100%;
+        height: 180px;
+      }
+    }
+
+  </style>
+</head>
+<body id="top">
+
+  <div class="navbar">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#content">Information</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page">
+    <div class="banner">
+      <h1>Paws and Love</h1>
+      <p>Every animal deserves a loving home. Adopt, don't shop!</p>
+      <a href="#available" class="adopt-btn">See Animals Available</a>
+    </div>
+
+    <div class="page-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1601758125946-6ec2ef64daf8?w=1200&q=80" alt="A happy dog and cat sitting together">
+    </div>
+    <p class="page-image-caption">Every pet deserves a family. Photo: Unsplash</p>
+
+    <h2>Welcome!</h2>
+    <p>Welcome to Paws and Love — a website dedicated to animal adoption awareness. Every year, millions of animals end up in shelters waiting for a family to call their own. By choosing to adopt, you are saving a life and giving an animal a second chance.</p>
+    <p>Browse our pages to learn more about us, find helpful information about adopting, and get in touch with us if you want to help or ask questions.</p>
+
+    <h2>Why Adopt?</h2>
+    <div class="why-grid">
+      <div class="why-card"><span>🐾</span>You save an animal's life.</div>
+      <div class="why-card"><span>🏠</span>You help reduce overpopulation in shelters.</div>
+      <div class="why-card"><span>❤️</span>You gain a loyal and loving companion.</div>
+      <div class="why-card"><span>🌟</span>You make room for other animals in need.</div>
+    </div>
+
+    <div class="shortcuts">
+      <p>Quick Links — Find Help in Cavite:</p>
+      <a href="#shelters">Animal Shelters in Cavite</a>
+      <a href="#vets">Veterinary Clinics in Cavite</a>
+      <a href="#available">Animals Available</a>
+    </div>
+
+    <h2 id="available-home">Animals Currently Waiting for a Home</h2>
+    <p>Here are some animals currently looking for a forever home in Cavite shelters. Visit them and give them a chance!</p>
+
+    <!-- Animal 1 -->
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80" alt="Brownie the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Brownie — Mixed Breed Dog</h3>
+      <div class="details">Age: 2 years old · Male</div>
+      <div class="details">Color: Brown and white</div>
+      <div class="details">Personality: Very playful, loves cuddles, good with kids</div>
+      <div class="details">Health: Vaccinated, dewormed</div>
+      <div class="details">Shelter: Petfaves Humane Paws Animal Shelter · Hours: 9 AM – 3 PM · 0919 549 0792</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <!-- Animal 2 -->
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=800&q=80" alt="Luna the cat">
+      </div>
+      <span class="availability-badge badge-pending">⏳ Adoption Pending</span>
+      <h3>Luna — Domestic Shorthair Cat</h3>
+      <div class="details">Age: 1 year old · Female</div>
+      <div class="details">Color: Grey and white</div>
+      <div class="details">Personality: Calm, gentle, loves to sleep on laps</div>
+      <div class="details">Health: Spayed, vaccinated</div>
+      <div class="details">Shelter: PARA Haven Shelter, Dasmariñas · Hours: 7 AM – 5 PM · 0995 127 9006</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <!-- Animal 3 -->
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=800&q=80" alt="Choco the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Choco — Aspin Dog</h3>
+      <div class="details">Age: 6 months old · Male</div>
+      <div class="details">Color: Dark brown</div>
+      <div class="details">Personality: Energetic, curious, friendly with other dogs</div>
+      <div class="details">Health: Dewormed, first vaccine done</div>
+      <div class="details">Shelter: Biyaya Animal Sanctuary, Alfonso · Hours: 9 AM – 3 PM</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <!-- Animal 4 -->
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=800&q=80" alt="Snowball the rabbit">
+      </div>
+      <span class="availability-badge badge-adopted">✖ Already Adopted</span>
+      <h3>Snowball — Rabbit</h3>
+      <div class="details">Age: 8 months old · Female</div>
+      <div class="details">Color: All white, fluffy</div>
+      <div class="details">Personality: Quiet, gentle, loves to hop around</div>
+      <div class="details">Health: Healthy, no known conditions</div>
+      <div class="details">Shelter: Care For Paws Shelter Sanctuary, Silang · Hours: 9 AM – 4 PM · 0919 907 3473</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <!-- Animal 5 -->
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800&q=80" alt="Ginger the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Ginger — Mixed Breed Dog</h3>
+      <div class="details">Age: 3 years old · Female</div>
+      <div class="details">Color: Orange and cream</div>
+      <div class="details">Personality: Loyal, calm, great with families</div>
+      <div class="details">Health: Spayed, fully vaccinated</div>
+      <div class="details">Shelter: Stray Pet Rescuer / Pet Transporter, Dasmariñas · Hours: 9 AM – 5 PM · 0976 136 6026</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <a href="#top" class="back-to-top">&#8679; Back to Top</a>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- ABOUT PAGE -->
+  <div id="about" class="page">
+    <h1>About Us</h1>
+
+    <div class="page-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1548199973-03cce0bbc87b?w=1200&q=80" alt="Two dogs running happily together">
+    </div>
+    <p class="page-image-caption">Happy animals deserve happy homes. Photo: Unsplash</p>
+
+    <p>Paws and Love is a student-made awareness page created to spread the importance of animal adoption. We believe that every animal — big or small, young or old — deserves a safe and loving home.</p>
+
+    <h2>Our Mission</h2>
+    <p>Our mission is simple: to encourage people to adopt animals from shelters instead of buying from pet stores or breeders. Shelter animals are just as loving and wonderful as any other pet!</p>
+
+    <h2>Our Vision</h2>
+    <p>We envision a world where no animal is left homeless. A world where shelters are empty not because animals were abandoned, but because every single one found a family.</p>
+
+    <h2>What We Do</h2>
+    <div class="image-row">
+      <div class="img-cell">
+        <img src="https://images.unsplash.com/photo-1450778869180-41d0601e046e?w=600&q=80" alt="Dog and cat together">
+      </div>
+      <div class="img-cell">
+        <img src="https://images.unsplash.com/photo-1516750105099-4b8a83e217ee?w=600&q=80" alt="Person holding a puppy">
+      </div>
+      <div class="img-cell">
+        <img src="https://images.unsplash.com/photo-1518155317743-a8ff43ea6a5f?w=600&q=80" alt="Cat being petted">
+      </div>
+    </div>
+
+    <p>We spread awareness about animal adoption.</p>
+    <p>We share information about how to adopt responsibly.</p>
+    <p>We connect animal lovers with local shelters.</p>
+    <p>We celebrate every adoption story!</p>
+
+    <a href="#top" class="back-to-top">&#8679; Back to Top</a>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- INFORMATION PAGE -->
+  <div id="content" class="page">
+    <h1>Animal Adoption Information</h1>
+
+    <div class="page-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1535268647677-300dbf3d78d1?w=1200&q=80" alt="Kittens at a shelter waiting for adoption">
+    </div>
+    <p class="page-image-caption">Shelter animals are waiting for you. Photo: Unsplash</p>
+
+    <div class="card">
+      <h2>How to Adopt an Animal</h2>
+      <p>Step 1: Visit your local animal shelter or rescue group.</p>
+      <p>Step 2: Fill out an adoption application form.</p>
+      <p>Step 3: Meet the animals and find your match!</p>
+      <p>Step 4: Complete the adoption process and pay a small fee.</p>
+      <p>Step 5: Welcome your new pet home!</p>
+    </div>
+
+    <div class="card">
+      <h2>Animals Available for Adoption</h2>
+      <p>These are common animals you can find in shelters:</p>
+      <ul class="animal-list">
+        <li>Dogs — loyal, playful, and great companions</li>
+        <li>Cats — independent, gentle, and very affectionate</li>
+        <li>Rabbits — quiet, curious, and easy to care for</li>
+        <li>Hamsters — small, fun, and great for beginners</li>
+        <li>Birds — colorful, cheerful, and entertaining</li>
+        <li>Turtles — calm, slow, and long-lived pets</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <h2>Did You Know?</h2>
+      <p>Around 6.5 million animals enter shelters every year in the US alone.</p>
+      <p>About 1.5 million shelter animals are euthanized each year.</p>
+      <p>Only 1 in 10 dogs born will find a permanent home.</p>
+      <p>Adopted pets are just as healthy and loving as store-bought ones.</p>
+      <p>Spaying and neutering helps reduce the number of stray animals.</p>
+    </div>
+
+    <div class="card">
+      <h2>Tips Before You Adopt</h2>
+      <p>Make sure your home is pet-friendly.</p>
+      <p>Think about the time and money needed to care for a pet.</p>
+      <p>Ask your family members if everyone agrees.</p>
+      <p>Learn about the animal's needs before bringing it home.</p>
+      <p>Be patient — some shelter animals need extra love and care.</p>
+    </div>
+
+    <div class="shortcuts">
+      <p>Jump to a section:</p>
+      <a href="#available">Animals Waiting</a>
+      <a href="#shelters">Animal Shelters</a>
+      <a href="#vets">Veterinary Clinics</a>
+    </div>
+
+    <h2 id="available">Animals Currently Waiting for a Home</h2>
+    <p>These animals are in Cavite shelters and looking for a forever family. Statuses are updated regularly.</p>
+
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1587300003388-59208cc962cb?w=800&q=80" alt="Brownie the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Brownie — Mixed Breed Dog</h3>
+      <div class="details">Age: 2 years old · Male</div>
+      <div class="details">Color: Brown and white</div>
+      <div class="details">Personality: Very playful, loves cuddles, good with kids</div>
+      <div class="details">Health: Vaccinated, dewormed</div>
+      <div class="details">Shelter: Petfaves Humane Paws Animal Shelter · Hours: 9 AM – 3 PM · 0919 549 0792</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1573865526739-10659fec78a5?w=800&q=80" alt="Luna the cat">
+      </div>
+      <span class="availability-badge badge-pending">⏳ Adoption Pending</span>
+      <h3>Luna — Domestic Shorthair Cat</h3>
+      <div class="details">Age: 1 year old · Female</div>
+      <div class="details">Color: Grey and white</div>
+      <div class="details">Personality: Calm, gentle, loves to sleep on laps</div>
+      <div class="details">Health: Spayed, vaccinated</div>
+      <div class="details">Shelter: PARA Haven Shelter, Dasmariñas · Hours: 7 AM – 5 PM · 0995 127 9006</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?w=800&q=80" alt="Choco the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Choco — Aspin Dog</h3>
+      <div class="details">Age: 6 months old · Male</div>
+      <div class="details">Color: Dark brown</div>
+      <div class="details">Personality: Energetic, curious, friendly with other dogs</div>
+      <div class="details">Health: Dewormed, first vaccine done</div>
+      <div class="details">Shelter: Biyaya Animal Sanctuary, Alfonso · Hours: 9 AM – 3 PM</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=800&q=80" alt="Snowball the rabbit">
+      </div>
+      <span class="availability-badge badge-adopted">✖ Already Adopted</span>
+      <h3>Snowball — Rabbit</h3>
+      <div class="details">Age: 8 months old · Female</div>
+      <div class="details">Color: All white, fluffy</div>
+      <div class="details">Personality: Quiet, gentle, loves to hop around</div>
+      <div class="details">Health: Healthy, no known conditions</div>
+      <div class="details">Shelter: Care For Paws Shelter Sanctuary, Silang · Hours: 9 AM – 4 PM · 0919 907 3473</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <div class="place-card">
+      <div class="animal-photo-wrapper">
+        <img src="https://images.unsplash.com/photo-1552053831-71594a27632d?w=800&q=80" alt="Ginger the dog">
+      </div>
+      <span class="availability-badge badge-available">✔ Available</span>
+      <h3>Ginger — Mixed Breed Dog</h3>
+      <div class="details">Age: 3 years old · Female</div>
+      <div class="details">Color: Orange and cream</div>
+      <div class="details">Personality: Loyal, calm, great with families</div>
+      <div class="details">Health: Spayed, fully vaccinated</div>
+      <div class="details">Shelter: Stray Pet Rescuer / Pet Transporter, Dasmariñas · Hours: 9 AM – 5 PM · 0976 136 6026</div>
+      <div class="links"><a href="#shelters">View Shelter Info</a></div>
+    </div>
+
+    <h2 id="shelters">Animal Shelters in Cavite</h2>
+    <p>These shelters are open and accepting animals. You can visit, donate, or adopt!</p>
+
+    <div class="place-card">
+      <h3>Petfaves Humane Paws Animal Shelter (Hagc)</h3>
+      <div class="rating">Rating: 5.0 (3 reviews) · Pet adoption service</div>
+      <div class="details">Hours: 9 AM – 3 PM</div>
+      <div class="details">Phone: 0919 549 0792</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//8255%2BC3J+Petfaves+Humane+Paws+Animal+Shelter+(Hagc),+Cavite/data=!4m6!4m5!1m1!4e2!1m2!1m1!1s0x3397d7004e79a26d:0x8f59959d621bfde4" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>PARA Haven Shelter</h3>
+      <div class="rating">Rating: 5.0 (1 review) · Animal shelter</div>
+      <div class="details">Location: Dasmariñas, Cavite</div>
+      <div class="details">Hours: 7 AM – 5 PM</div>
+      <div class="details">Phone: 0995 127 9006</div>
+      <div class="review">"Amazing to have a shelter like this."</div>
+      <div class="links">
+        <a href="https://www.instagram.com/parashelter.ph" target="_blank">Website</a>
+        <a href="https://www.google.com/maps/dir//PARA+Haven+Shelter,+Pulo+4,+Isla,+Barangay+Adlas,+Dasmari%C3%B1as,+Cavite" target="_blank">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <h3>Biyaya Animal Sanctuary</h3>
+      <div class="rating">Rating: 5.0 (24 reviews) · Animal shelter</div>
+      <div class="details">Location: Alfonso, Cavite</div>
+      <div class="details">Hours: 9 AM – 3 PM</div>
+      <div class="review">"They are helping so many dogs and cats."</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//Biyaya+Animal+Sanctuary,+Purok+4+Perea+Street,+Brgy,+Alfonso,+Cavite" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>Care For Paws Shelter Sanctuary - CPSS Inc</h3>
+      <div class="rating">Animal shelter</div>
+      <div class="details">Location: Silang, Cavite</div>
+      <div class="details">Hours: 9 AM – 4 PM</div>
+      <div class="details">Phone: 0919 907 3473</div>
+      <div class="links">
+        <a href="https://www.facebook.com/careforpawsphshelter/" target="_blank">Website</a>
+        <a href="https://www.google.com/maps/dir//Care+For+Paws+Shelter+Sanctuary+-+CPSS+Inc,+Purok+1+Pulong+Saging+Road,+Silang,+4118+Cavite" target="_blank">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <h3>Stray Pet Rescuer / Pet Transporter</h3>
+      <div class="rating">Rating: 5.0 (1 review) · Pet adoption service</div>
+      <div class="details">Location: Dasmariñas, Cavite</div>
+      <div class="details">Hours: 9 AM – 5 PM</div>
+      <div class="details">Phone: 0976 136 6026 · 7+ years in business</div>
+      <div class="links">
+        <a href="https://www.facebook.com/profile.php?id=61555852976594" target="_blank">Website</a>
+        <a href="https://www.google.com/maps/dir//Stray+pet+rescuer%2Fpet+transporter,+3+Sampaloc,+Dasmari%C3%B1as,+Cavite" target="_blank">Get Directions</a>
+      </div>
+    </div>
+
+    <h2 id="vets">Veterinary Clinics in Cavite</h2>
+    <p>These veterinary clinics are available near you. Always take care of your pet's health!</p>
+
+    <div class="place-card">
+      <h3>Imperial Vet Animal Solutions - Tanza Branch</h3>
+      <div class="rating">Rating: 4.4 (68 reviews) · Veterinarian</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: 9 AM – 6 PM</div>
+      <div class="details">Phone: 0933 403 2758 · 10+ years in business</div>
+      <div class="review">"Very attentive and caring to animals."</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//9VQ3%2B9FQ+Imperial+Vet+Animal+Solutions-+Tanza+Branch,+Tanza,+4108+Cavite" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>AlphaVet Veterinary Clinic Inc</h3>
+      <div class="rating">Rating: 4.9 (29 reviews) · Veterinarian</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: Open 24 Hours</div>
+      <div class="details">Phone: 0917 524 2223</div>
+      <div class="review">"They saved our baby."</div>
+      <div class="links">
+        <a href="https://www.facebook.com/AlphaVetVeterinaryClinicInc/" target="_blank">Website</a>
+        <a href="https://www.google.com/maps/dir//No.+26,+AlphaVet+Veterinary+Clinic+Inc,+Sanja+Mayor,+Tanza,+4108+Cavite" target="_blank">Get Directions</a>
+      </div>
+    </div>
+
+    <div class="place-card">
+      <h3>CircleOfLife Veterinary Clinic and Grooming Center</h3>
+      <div class="rating">Rating: 4.7 (164 reviews) · Veterinarian</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: 9 AM – 5:30 PM</div>
+      <div class="details">Phone: 0956 302 6013 · 5+ years in business</div>
+      <div class="review">"They took good care of my pet and explained everything clearly."</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//2%2FF,+CircleOfLife+Veterinary+Clinic+and+Grooming+Center,+Conwell+Bldg,+San+Agustin,+Tanza,+4108+Cavite" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>Padilla Veterinary Clinic</h3>
+      <div class="rating">Rating: 4.1 (16 reviews) · Veterinarian</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: 9 AM – 5 PM</div>
+      <div class="details">Phone: 0906 321 0069 · 3+ years in business</div>
+      <div class="review">"Very friendly, helpful, and honest Dr."</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//182,+Padilla+Veterinary+Clinic,+Gedz+Space+Building,+Barangay+Bucal+Rd,+Tanza,+4108+Cavite" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>Paws N Claws Fashionista and Animal Clinic - Tanza Branch</h3>
+      <div class="rating">Rating: 5.0 (2 reviews) · Pet groomer</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: 9 AM – 6 PM</div>
+      <div class="details">Phone: 0917 712 3581 · 3+ years in business</div>
+      <div class="links"><a href="https://www.google.com/maps/dir//Paws+N+Claws+Fashionista+%26+Animal+Clinic+Tanza+Branch,+Tanza+-+Trece+Martires+Rd,+Tanza,+4108+Cavite" target="_blank">Get Directions</a></div>
+    </div>
+
+    <div class="place-card">
+      <h3>Furry Petfriends Veterinary Clinic and Grooming Center</h3>
+      <div class="rating">Rating: 5.0 (12 reviews) · Medical clinic</div>
+      <div class="details">Location: Tanza, Cavite</div>
+      <div class="details">Hours: 9 AM – 6 PM</div>
+      <div class="details">Phone: 0929 611 9170</div>
+      <div class="review">"My experience at the vet clinic was excellent."</div>
+    </div>
+
+    <a href="#top" class="back-to-top">&#8679; Back to Top</a>
+  </div>
+
+  <hr class="section-divider">
+
+  <!-- CONTACT PAGE -->
+  <div id="contact" class="page">
+    <h1>Contact Us</h1>
+
+    <!-- Replaced contact image with a well-framed paws/hands photo -->
+    <div class="page-image-wrapper">
+      <img src="https://images.unsplash.com/photo-1601758174114-e711c0cbaa69?w=1200&q=80" alt="Person gently holding a small dog" style="object-position: center 40%;">
+    </div>
+    <p class="page-image-caption">We would love to hear from you! Photo: Unsplash</p>
+
+    <p>Have questions? Want to help? Send us a message and we will get back to you!</p>
+
+    <div class="contact-form">
+      <label>Your Name:</label><br>
+      <input type="text" placeholder="Enter your name"><br>
+      <label>Your Email:</label><br>
+      <input type="email" placeholder="Enter your email"><br>
+      <label>Subject:</label><br>
+      <input type="text" placeholder="What is this about?"><br>
+      <label>Your Message:</label><br>
+      <textarea placeholder="Type your message here..."></textarea><br>
+      <button class="submit-btn" onclick="alert('Message sent! Thank you for reaching out!')">Send Message</button>
+    </div>
+
+    <br>
+    <h2>Other Ways to Reach Us</h2>
+    <p>Email: pawsandlove@email.com</p>
+    <p>Phone: +63 912 345 6789</p>
+    <p>Location: Cavite, Philippines</p>
+
+    <a href="#top" class="back-to-top">&#8679; Back to Top</a>
+  </div>
+
+  <div class="footer">
+    <div class="footer-links">
+      <a href="#home">Home</a> ·
+      <a href="#about">About</a> ·
+      <a href="#content">Information</a> ·
+      <a href="#contact">Contact</a>
+    </div>
+    <p>Paws and Love — Animal Adoption Awareness Page</p>
+    <p>Made with love for animals everywhere</p>
+  </div>
+
+</body>
+</html>
